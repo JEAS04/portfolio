@@ -1,0 +1,140 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const num = String(index + 1).padStart(2, "0");
+---
+
+<article class="card">
+  <div class="card-head">
+    <span class="mono num">{num}</span>
+    <div>
+      <h3>{project.name}</h3>
+      <p class="tagline">{project.tagline}</p>
+    </div>
+    <a class="repo-link mono" href={project.repo} target="_blank" rel="noopener noreferrer">
+      repo &rarr;
+    </a>
+  </div>
+
+  <div class="grid">
+    <div class="block">
+      <p class="label">Problema</p>
+      <p>{project.problem}</p>
+    </div>
+    <div class="block">
+      <p class="label">Solución</p>
+      <p>{project.solution}</p>
+    </div>
+    <div class="block">
+      <p class="label">Decisión técnica</p>
+      <p>{project.decision}</p>
+    </div>
+    <div class="block">
+      <p class="label">Resultado</p>
+      <p>{project.result}</p>
+    </div>
+  </div>
+
+  <div class="tags">
+    {project.stack.map((s) => <span class="tag">{s}</span>)}
+  </div>
+</article>
+
+<style>
+  .card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+
+  .card + .card {
+    margin-top: 24px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .num {
+    color: var(--text-faint);
+    font-size: 14px;
+    padding-top: 4px;
+  }
+
+  .card-head > div {
+    flex: 1;
+  }
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 1.3rem;
+  }
+
+  .tagline {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .repo-link {
+    font-size: 13px;
+    color: var(--accent-text);
+    text-decoration: none;
+    white-space: nowrap;
+    padding-top: 4px;
+  }
+
+  .repo-link:hover {
+    text-decoration: underline;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .block p:last-child {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-text);
+    margin: 0 0 6px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      padding: 20px;
+    }
+  }
+</style>

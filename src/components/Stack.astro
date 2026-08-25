@@ -1,0 +1,64 @@
+---
+const groups = [
+  {
+    label: "Lenguajes",
+    items: ["Python", "TypeScript", "SQL", "Kotlin"],
+  },
+  {
+    label: "Automatización & scraping",
+    items: ["Playwright", "Selenium", "Chrome DevTools Protocol", "n8n"],
+  },
+  {
+    label: "Backend & datos",
+    items: ["Node.js", "Express", "PostgreSQL", "Prisma", "SQLite"],
+  },
+  {
+    label: "Frontend",
+    items: ["Astro", "Vite", "React", "CustomTkinter"],
+  },
+  {
+    label: "Herramientas",
+    items: ["Docker", "Git", "PyInstaller", "pytest / Vitest"],
+  },
+];
+---
+
+<section id="stack">
+  <div class="wrap">
+    <p class="eyebrow">Stack</p>
+    <h2 class="section-title">Con qué trabajo</h2>
+    <p class="section-lede">
+      Elijo herramientas por lo que resuelven, no por moda. Lo que sigue es lo que uso en producción.
+    </p>
+
+    <div class="groups">
+      {groups.map((g) => (
+        <div class="group">
+          <p class="group-label mono">{g.label}</p>
+          <div class="items">
+            {g.items.map((item) => <span class="tag">{item}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    gap: 24px;
+  }
+
+  .group-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 10px;
+  }
+
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

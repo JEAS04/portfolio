@@ -1,0 +1,17 @@
+---
+import { projects } from "../data/projects";
+import ProjectCard from "./ProjectCard.astro";
+---
+
+<section id="proyectos">
+  <div class="wrap">
+    <p class="eyebrow">Proyectos</p>
+    <h2 class="section-title">Lo más grande que he construido</h2>
+    <p class="section-lede">
+      Cuatro proyectos reales, no ejercicios: automatización de operaciones para dos empresas de energía solar
+      y un CRM con IA para concesionarios.
+    </p>
+
+    {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
+  </div>
+</section>
